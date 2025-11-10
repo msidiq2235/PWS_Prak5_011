@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buat API Key</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: #f9fafb;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #result {
+      margin-top: 30px;
+      font-size: 18px;
+      word-break: break-all;
+      color: #222;
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 15px;
+      border-radius: 10px;
+      width: 80%;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Generate API Key</h1>
+
+  <button id="generateBtn">Buat API Key</button>
+
+  <div id="result"></div>
+
+  <script>
+    document.getElementById('generateBtn').addEventListener('click', async () => {
+      const resultDiv = document.getElementById('result');
+      resultDiv.textContent = 'Memproses...';
+
+      try {
+        const response = await fetch('/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({}) // tanpa username
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          resultDiv.innerHTML = `
+            <strong>API Key berhasil dibuat:</strong><br><br>
+            <code>${data.apiKey}</code>
+          `;
+        } else {
+          resultDiv.textContent = 'Gagal membuat API key.';
+        }
+      } catch (error) {
+        resultDiv.textContent = 'Terjadi kesalahan koneksi.';
+        console.error(error);
+      }
+    });
+  </script>
+</body>
+</html>
